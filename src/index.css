@@ -1,0 +1,110 @@
+
+@import "tailwindcss";
+
+/* VYAPAR OS AI - Global Styles */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #f8fafc;
+  background: #080d19;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #080d19;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .invoice-print,
+  .invoice-print * {
+    visibility: visible;
+  }
+
+  .invoice-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    padding: 24px !important;
+  }
+
+  .invoice-print input,
+  .invoice-print select,
+  .invoice-print button {
+    display: none !important;
+  }
+}
+
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .invoice-popup-print,
+  .invoice-popup-print * {
+    visibility: visible !important;
+  }
+
+  .invoice-popup-print {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    padding: 20px !important;
+  }
+
+  .invoice-popup-print button {
+    display: none !important;
+  }
+
+  .invoice-popup-print > div {
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
