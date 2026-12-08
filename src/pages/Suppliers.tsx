@@ -59,7 +59,7 @@ export default function Suppliers() {
   useEffect(() => {
   const fetchSuppliers = async () => {
     try {
-      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/suppliers')
+      const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/suppliers')
 
       if (!response.ok) {
         throw new Error('Failed to load suppliers')
@@ -80,7 +80,7 @@ export default function Suppliers() {
  useEffect(() => {
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/products')
+      const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/products')
 
       if (!response.ok) {
         throw new Error('Failed to load products')
@@ -101,7 +101,7 @@ export default function Suppliers() {
   useEffect(() => {
   const fetchPurchases = async () => {
     try {
-      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/purchases')
+      const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/purchases')
 
       if (!response.ok) {
         throw new Error('Failed to load purchases')
@@ -247,7 +247,7 @@ const handleAIRestock = async () => {
 
   try {
     const salesResponse = await fetch(
-  'http://https://vyapar-os-ai-backend.onrender.com/api/sales'
+  'https://vyapar-os-ai-backend.onrender.com/api/sales'
 )
 
 if (!salesResponse.ok) {
@@ -256,7 +256,7 @@ if (!salesResponse.ok) {
 
 const salesHistory = await salesResponse.json()
 
-    const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/chat', {
+    const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -300,7 +300,7 @@ const handleAISupplierRecommendation = async () => {
   setAiSupplierResult('')
 
   try {
-    const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/chat', {
+    const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -339,7 +339,7 @@ const handleAIPurchaseIntelligence = async () => {
   setAiPurchaseResult('')
 
   try {
-    const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/chat', {
+    const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -423,7 +423,7 @@ const handleAIPurchaseIntelligence = async () => {
 
     if (editingSupplier) {
       const response = await fetch(
-        `http://https://vyapar-os-ai-backend.onrender.com/api/suppliers/${editingSupplier.id}`,
+        `https://vyapar-os-ai-backend.onrender.com/api/suppliers/${editingSupplier.id}`,
         {
           method: 'PUT',
           headers: {
@@ -448,7 +448,7 @@ const handleAIPurchaseIntelligence = async () => {
       )
     } else {
       const response = await fetch(
-        'http://https://vyapar-os-ai-backend.onrender.com/api/suppliers',
+        'https://vyapar-os-ai-backend.onrender.com/api/suppliers',
         {
           method: 'POST',
           headers: {
@@ -492,7 +492,7 @@ const handleAIPurchaseIntelligence = async () => {
 
   try {
     const response = await fetch(
-      `http://https://vyapar-os-ai-backend.onrender.com/api/suppliers/${id}`,
+      `https://vyapar-os-ai-backend.onrender.com/api/suppliers/${id}`,
       {
         method: 'DELETE',
       }
@@ -549,7 +549,7 @@ const handleAIPurchaseIntelligence = async () => {
 
   try {
     const response = await fetch(
-      'http://https://vyapar-os-ai-backend.onrender.com/api/purchases',
+      'https://vyapar-os-ai-backend.onrender.com/api/purchases',
       {
         method: 'POST',
         headers: {

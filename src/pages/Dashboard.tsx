@@ -84,9 +84,9 @@ useEffect(() => {
   const loadDashboardData = async () => {
     try {
       const [salesRes, expensesRes, productsRes] = await Promise.all([
-        fetch('http://https://vyapar-os-ai-backend.onrender.com/api/sales'),
-        fetch('http://https://vyapar-os-ai-backend.onrender.com/api/expenses'),
-        fetch('http://https://vyapar-os-ai-backend.onrender.com/api/products')
+        fetch('https://vyapar-os-ai-backend.onrender.com/api/sales'),
+        fetch('https://vyapar-os-ai-backend.onrender.com/api/expenses'),
+        fetch('https://vyapar-os-ai-backend.onrender.com/api/products')
       ])
 
       if (!salesRes.ok || !expensesRes.ok || !productsRes.ok) {
@@ -255,7 +255,7 @@ const salesGrowth =
     }
 
     const response = await fetch(
-      'http://https://vyapar-os-ai-backend.onrender.com/api/business-health',
+      'https://vyapar-os-ai-backend.onrender.com/api/business-health',
       {
         method: 'POST',
         headers: {

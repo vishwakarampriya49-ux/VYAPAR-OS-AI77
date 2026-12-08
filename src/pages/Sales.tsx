@@ -25,7 +25,7 @@ export default function Sales() {
 useEffect(() => {
   const loadSales = async () => {
     try {
-      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/sales')
+      const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/sales')
       const data = await response.json()
 
       if (!response.ok) {
@@ -76,7 +76,7 @@ const addSale = async () => {
     }
 
     const response = await fetch(
-      'http://https://vyapar-os-ai-backend.onrender.com/api/sales',
+      'https://vyapar-os-ai-backend.onrender.com/api/sales',
       {
         method: 'POST',
         headers: {
@@ -119,7 +119,7 @@ const deleteSale = async (id: number) => {
 
   try {
     const response = await fetch(
-      `http://https://vyapar-os-ai-backend.onrender.com/api/sales/${id}`,
+      `https://vyapar-os-ai-backend.onrender.com/api/sales/${id}`,
       {
         method: 'DELETE'
       }

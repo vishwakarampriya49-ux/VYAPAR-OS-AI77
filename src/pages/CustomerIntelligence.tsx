@@ -29,7 +29,7 @@ export default function CustomerIntelligence() {
 
     try {
       const salesResponse = await fetch(
-  'http://https://vyapar-os-ai-backend.onrender.com/api/sales'
+  'https://vyapar-os-ai-backend.onrender.com/api/sales'
 )
 
 if (!salesResponse.ok) {
@@ -43,7 +43,7 @@ const sales: Sale[] = await salesResponse.json()
       }
 
       const response = await fetch(
-        'http://https://vyapar-os-ai-backend.onrender.com/api/chat',
+        'https://vyapar-os-ai-backend.onrender.com/api/chat',
         {
           method: 'POST',
           headers: {

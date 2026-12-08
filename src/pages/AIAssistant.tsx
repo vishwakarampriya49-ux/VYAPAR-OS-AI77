@@ -166,9 +166,9 @@ export default function AIAssistant() {
       try {
         const [salesResponse, expensesResponse, productsResponse] =
           await Promise.all([
-            fetch('http://https://vyapar-os-ai-backend.onrender.com/api/sales'),
-            fetch('http://https://vyapar-os-ai-backend.onrender.com/api/expenses'),
-            fetch('http://https://vyapar-os-ai-backend.onrender.com/api/products')
+            fetch('https://vyapar-os-ai-backend.onrender.com/api/sales'),
+            fetch('https://vyapar-os-ai-backend.onrender.com/api/expenses'),
+            fetch('https://vyapar-os-ai-backend.onrender.com/api/products')
           ])
 
         if (
@@ -227,7 +227,7 @@ const [predictionError, setPredictionError] = useState('')
     setIsLoading(true)
 
     try {
-      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/chat', {
+      const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -276,7 +276,7 @@ const [predictionError, setPredictionError] = useState('')
   setPrediction('')
 
   try {
-    const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/chat', {
+    const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

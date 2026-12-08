@@ -25,7 +25,7 @@ const [editingProduct, setEditingProduct] = useState<any>(null)
 useEffect(() => {
   const loadProducts = async () => {
     try {
-      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/products')
+      const response = await fetch('https://vyapar-os-ai-backend.onrender.com/api/products')
       const data = await response.json()
 
       if (!response.ok) {
@@ -64,7 +64,7 @@ const addProduct = async () => {
 
     if (editingProduct) {
       const response = await fetch(
-        `http://https://vyapar-os-ai-backend.onrender.com/api/products/${editingProduct.id}`,
+        `https://vyapar-os-ai-backend.onrender.com/api/products/${editingProduct.id}`,
         {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -101,7 +101,7 @@ const addProduct = async () => {
       setEditingProduct(null)
     } else {
       const response = await fetch(
-        'http://https://vyapar-os-ai-backend.onrender.com/api/products',
+        'https://vyapar-os-ai-backend.onrender.com/api/products',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -138,7 +138,7 @@ const deleteProduct = async (id: number) => {
 
   try {
     const response = await fetch(
-      `http://https://vyapar-os-ai-backend.onrender.com/api/products/${id}`,
+      `https://vyapar-os-ai-backend.onrender.com/api/products/${id}`,
       {
         method: 'DELETE'
       }
