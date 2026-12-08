@@ -9,10 +9,13 @@ dotenv.config()
 
 
 const app = express()
-const PORT = 5000
+const PORT = process.env.PORT || 5000
 
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: [
+    'http://localhost:5173',
+    process.env.FRONTEND_URL
+  ].filter(Boolean)
 }))
 
 app.use(express.json({ limit: '100kb' }))
@@ -870,93 +873,6 @@ app.delete('/api/invoices/:id', async (req, res) => {
   } catch (error) {
     console.error('Delete Invoice Error:', error)
     res.status(500).json({ error: 'Failed to delete invoice' })
-  }
-})
-
-app.post('/api/migrate/legacy-data', async (req, res) => {
-  try {
-    const { sales = [], expenses = [] } = req.body
-
-    if (!Array.isArray(sales) || !Array.isArray(expenses)) {
-      return res.status(400).json({
-        message: 'Invalid migration data'
-      })
-    }
-
-    const db = getDB()
-
-    // पुराने Sales रिकॉर्ड
-    const salesCollection = db.collection('sales')
-    const existingSales = await salesCollection
-      .find({}, { projection: { id: 1 } })
-      .toArray()
-
-    const existingSaleIds = new Set(
-      existingSales.map(item => item.id)
-    )
-
-    const newSales = sales
-      .filter(item =>
-        Number.isFinite(Number(item.id)) &&
-        !existingSaleIds.has(Number(item.id)) &&
-        typeof item.customer === 'string' &&
-        typeof item.product === 'string' &&
-        Number.isFinite(Number(item.amount))
-      )
-      .map(item => ({
-        id: Number(item.id),
-        customer: item.customer,
-        product: item.product,
-        quantity: 1,
-        amount: Number(item.amount),
-        date: item.date,
-        migrated: true
-      }))
-
-    if (newSales.length > 0) {
-      await salesCollection.insertMany(newSales)
-    }
-
-    // पुराने Expenses रिकॉर्ड
-    const expensesCollection = db.collection('expenses')
-    const existingExpenses = await expensesCollection
-      .find({}, { projection: { id: 1 } })
-      .toArray()
-
-    const existingExpenseIds = new Set(
-      existingExpenses.map(item => item.id)
-    )
-
-    const newExpenses = expenses
-      .filter(item =>
-        Number.isFinite(Number(item.id)) &&
-        !existingExpenseIds.has(Number(item.id)) &&
-        typeof item.title === 'string' &&
-        Number.isFinite(Number(item.amount))
-      )
-      .map(item => ({
-        id: Number(item.id),
-        title: item.title,
-        category: item.category || 'Other',
-        amount: Number(item.amount),
-        date: item.date,
-        migrated: true
-      }))
-
-    if (newExpenses.length > 0) {
-      await expensesCollection.insertMany(newExpenses)
-    }
-
-    res.json({
-      message: 'Legacy data migration completed',
-      salesAdded: newSales.length,
-      expensesAdded: newExpenses.length
-    })
-  } catch (error) {
-    console.error('Migration Error:', error)
-    res.status(500).json({
-      message: 'Migration failed'
-    })
   }
 })
 
