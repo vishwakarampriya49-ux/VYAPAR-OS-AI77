@@ -28,7 +28,7 @@ const [gstin, setGstin] = useState('')
  const [savedInvoices, setSavedInvoices] = useState<any[]>([])
 
  useEffect(() => {
-  fetch('http://localhost:5000/api/invoices')
+  fetch('http://https://vyapar-os-ai-backend.onrender.com/api/invoices')
     .then(res => {
       if (!res.ok) throw new Error('Failed to fetch invoices')
       return res.json()
@@ -84,7 +84,7 @@ const [gstin, setGstin] = useState('')
   const deleteInvoice = async (id: number) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/invoices/${id}`,
+      `http://https://vyapar-os-ai-backend.onrender.com/api/invoices/${id}`,
       {
         method: 'DELETE'
       }
@@ -137,7 +137,7 @@ const [gstin, setGstin] = useState('')
   }
 
     try {
-    const response = await fetch('http://localhost:5000/api/invoices', {
+    const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/invoices', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

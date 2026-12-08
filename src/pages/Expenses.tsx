@@ -23,7 +23,7 @@ const [expenses, setExpenses] = useState<Expense[]>([])
 useEffect(() => {
   const loadExpenses = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/expenses')
+      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/expenses')
       const data = await response.json()
 
       if (!response.ok) {
@@ -68,7 +68,7 @@ const addExpense = async () => {
     }
 
     const response = await fetch(
-      'http://localhost:5000/api/expenses',
+      'http://https://vyapar-os-ai-backend.onrender.com/api/expenses',
       {
         method: 'POST',
         headers: {
@@ -107,7 +107,7 @@ const addExpense = async () => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/expenses/${id}`,
+      `http://https://vyapar-os-ai-backend.onrender.com/api/expenses/${id}`,
       {
         method: 'DELETE'
       }

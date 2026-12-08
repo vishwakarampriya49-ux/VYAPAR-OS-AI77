@@ -31,8 +31,8 @@ useEffect(() => {
   const fetchData = async () => {
     try {
       const [salesRes, expensesRes] = await Promise.all([
-        fetch('http://localhost:5000/api/sales'),
-        fetch('http://localhost:5000/api/expenses')
+        fetch('http://https://vyapar-os-ai-backend.onrender.com/api/sales'),
+        fetch('http://https://vyapar-os-ai-backend.onrender.com/api/expenses')
       ])
 
       if (!salesRes.ok || !expensesRes.ok) {
@@ -94,7 +94,7 @@ useEffect(() => {
     setAiResult('')
 
     try {
-      const response = await fetch('http://localhost:5000/api/chat', {
+      const response = await fetch('http://https://vyapar-os-ai-backend.onrender.com/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
